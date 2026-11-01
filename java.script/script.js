@@ -1,21 +1,21 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // جلب عنصر النموذج (Form)
+  // Get the form element
   const contactForm = document.querySelector(".contact-form form");
 
   if (!contactForm) return;
 
   contactForm.addEventListener("submit", function (e) {
-    // منع إعادة تحميل الصفحة عند الإرسال
+    // Prevent page reload on submit
     e.preventDefault();
 
-    // جلب الحقول المطلوبة (يمكنك تعديل الأسماء أو القواعد حسب الـ HTML لديك)
+    // Get the required fields (you can adjust names or rules based on your HTML)
     const inputs = contactForm.querySelectorAll("input, select, textarea");
     let isValid = true;
     let emailInput = null;
 
-    // التحقق من أن جميع الحقول المعبأة ليست فارغة
+    // Check that all filled fields are not empty
     inputs.forEach((input) => {
-      // إزالة حواف الخطأ القديمة إن وجدت
+      // Remove old error borders if any
       input.style.borderColor = "rgba(255, 255, 255, 0.1)";
 
       if (input.type === "email") {
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // التحقق من صحة البريد الإلكتروني
+    // Validate email format
     if (emailInput && emailInput.value.trim()) {
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailPattern.test(emailInput.value.trim())) {
@@ -37,28 +37,28 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // إذا كانت هناك أخطاء
+    // If there are errors
     if (!isValid) {
-      alert("يرجى ملء جميع الحقول المطلوبة والتأكد من صحة البريد الإلكتروني.");
+      alert("Please fill in all required fields and ensure the email address is valid.");
       return;
     }
 
-    // إذا كانت البيانات صحيحة - محاكاة عملية الإرسال
+    // If data is valid - simulate sending process
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn.textContent;
 
-    // تغيير حالة الزر أثناء الإرسال
+    // Change button state during submission
     submitBtn.disabled = true;
-    submitBtn.textContent = "جاري الإرسال...";
+    submitBtn.textContent = "Sending...";
 
     setTimeout(() => {
-      // إظهار تنبيه أو رسالة نجاح
-      alert("شكراً لك! تم استلام رسالتك بنجاح وسنتواصل معك في أقرب وقت ممكن.");
+      // Show success alert or message
+      alert("Thank you! Your message has been successfully received and we will contact you as soon as possible.");
 
-      // إعادة ضبط الاستمارة
+      // Reset the form
       contactForm.reset();
 
-      // إعادة الزر إلى حالته الطبيعية
+      // Return the button to its normal state
       submitBtn.disabled = false;
       submitBtn.textContent = originalBtnText;
     }, 1200);

@@ -1341,7 +1341,7 @@ footer {
 }
 
 /* =========================================
-   تعديل حجم الهيرو في صفحتي Contact و Inscription
+    contact and inscription
    ========================================= */
 .contact-hero,
 .inscription-hero {
@@ -1363,10 +1363,11 @@ footer {
 }
 
 /* =========================================
-   الحل الجذري والموحد لكل صور الهيرو في الموقع
+        solution for all hero pics
    ========================================= */
 
-/* 1. ضبط الشاشات الكبيرة (الكمبيوتر واللابتوب) */
+   /* 1. Adjustments for large screens (computers and laptops) */
+
 .hero,
 .contact-hero,
 .inscription-hero,
@@ -1389,7 +1390,8 @@ footer {
   object-position: center 30% !important;
 }
 
-/* 2. ضبط الهواتف الذكية (لجميع الصفحات دفعة واحدة) */
+/* 2. Adjusting for smartphones (for all pages at once) */
+
 @media (max-width: 768px) {
   .hero,
   .contact-hero,
