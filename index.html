@@ -171,11 +171,11 @@
         .countdown {
             margin-top: clamp(42px, 7vh, 72px);
             display: grid;
-            grid-template-columns: repeat(4, minmax(120px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             border-top: 2px solid var(--red);
             border-bottom: 1px solid var(--line);
             padding: 32px 0;
-            gap: 24px;
+            gap: clamp(10px, 2.5vw, 24px);
         }
 
         .unit {
@@ -250,11 +250,20 @@
                 gap: 14px;
             }
             .countdown {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 28px 20px;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+                padding: 20px 0;
             }
-            .unit:nth-child(3)::before {
-                display: none;
+            .unit:not(:first-child)::before {
+                left: -4px;
+                display: block;
+            }
+            .num {
+                font-size: clamp(1.9rem, 9vw, 2.7rem);
+            }
+            .label {
+                font-size: 0.56rem;
+                letter-spacing: 0.12em;
             }
         }
     </style>
