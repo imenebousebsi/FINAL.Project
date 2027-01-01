@@ -1,340 +1,356 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CR Belouizdad — Official Launch</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --red: #c40c22;
-            --red-deep: #800614;
-            --white: #ffffff;
-            --off-white: #f7f6f6;
-            --ink: #12080a;
-            --muted: #6e5c60;
-            --line: rgba(196, 12, 34, 0.18);
-        }
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSA CRB CLUB.</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-        body {
-            min-height: 100vh;
-            display: grid;
-            grid-template-rows: auto 1fr auto;
-            background: var(--white);
-            color: var(--ink);
-            font-family: 'Inter', system-ui, sans-serif;
-            position: relative;
-            overflow-x: hidden;
-        }
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Oswald:wght@200..700&family=Racing+Sans+One&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tourney:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
 
-        /* شريط أحمر جانبي رفيع يضيف لمسة رياضية حادة */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 8px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
-            z-index: 10;
-        }
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+    <link rel="stylesheet" href="../css/sport.css" />
+    <link rel="stylesheet" href="../css/program.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/Join.css">
+    <link rel="stylesheet" href="../css/prgrm.css">
+    <link rel="stylesheet" href="../css/learnmore.css">
+ <link rel="stylesheet" href="../css/responsive.css">
 
-        /* علامة مائية خفيفة في الخلفية */
-        .watermark {
-            position: fixed;
-            right: -3vw;
-            bottom: -6vh;
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(12rem, 28vw, 24rem);
-            line-height: 0.85;
-            color: rgba(196, 12, 34, 0.045);
-            user-select: none;
-            pointer-events: none;
-            z-index: 0;
-        }
 
-        /* الرأس */
-        header {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 26px clamp(24px, 5vw, 68px);
-            border-bottom: 1px solid var(--line);
-        }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-        .brand img {
-            width: 46px;
-            height: 46px;
-            object-fit: contain;
-        }
+     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+     
+  </head>
 
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .brand-text strong {
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--ink);
-        }
-
-        .brand-text span {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .meta-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            background: var(--red);
-            color: var(--white);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-
-        .meta-pill i {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--white);
-            animation: blink 1.4s ease-in-out infinite;
-        }
-
-        /* المحتوى الرئيسي */
-        main {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: clamp(40px, 7vh, 80px) clamp(24px, 5vw, 68px);
-            max-width: 1280px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .kicker {
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 16px;
-        }
-
-        h1 {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3.6rem, 11vw, 8.8rem);
-            line-height: 0.9;
-            letter-spacing: 0.01em;
-            text-transform: uppercase;
-            color: var(--red);
-            max-width: 900px;
-        }
-
-        .sub {
-            margin-top: 20px;
-            font-size: clamp(0.95rem, 2vw, 1.12rem);
-            font-weight: 500;
-            color: var(--muted);
-            letter-spacing: 0.04em;
-        }
-
-        /* العدّاد: نظيف، كبير، وبلا صناديق ثقيلة */
-        .countdown {
-            margin-top: clamp(42px, 7vh, 72px);
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 2px solid var(--red);
-            border-bottom: 1px solid var(--line);
-            padding: 32px 0;
-            gap: clamp(10px, 2.5vw, 24px);
-        }
-
-        .unit {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .unit:not(:first-child)::before {
-            content: "";
-            position: absolute;
-            left: -12px;
-            top: 8%;
-            bottom: 8%;
-            width: 1px;
-            background: var(--line);
-        }
-
-        .num {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3.4rem, 8.5vw, 6.4rem);
-            line-height: 0.95;
-            color: var(--ink);
-            font-variant-numeric: tabular-nums;
-            transition: color 0.25s ease;
-        }
-
-        .unit:hover .num {
-            color: var(--red);
-        }
-
-        .label {
-            margin-top: 10px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            color: var(--red);
-        }
-
-        /* التذييل */
-        footer {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px 24px;
-            padding: 20px clamp(24px, 5vw, 68px);
-            border-top: 1px solid var(--line);
-            background: var(--off-white);
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-
-        @media (max-width: 720px) {
-            body::before {
-                width: 5px;
-            }
-            header {
-                flex-wrap: wrap;
-                gap: 14px;
-            }
-            .countdown {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 8px;
-                padding: 20px 0;
-            }
-            .unit:not(:first-child)::before {
-                left: -4px;
-                display: block;
-            }
-            .num {
-                font-size: clamp(1.9rem, 9vw, 2.7rem);
-            }
-            .label {
-                font-size: 0.56rem;
-                letter-spacing: 0.12em;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="watermark">1962</div>
-
-    <header>
-        <div class="brand">
-            <img src="images/crb-etoile.png" alt="CR Belouizdad Logo">
-            <div class="brand-text">
-                <strong>CR Belouizdad</strong>
-                <span>Official Platform</span>
-            </div>
-        </div>
-        <div class="meta-pill"><i></i> Algiers Time (UTC+1)</div>
-    </header>
-
+  <body>
     <main>
-        <div class="kicker">Launching January 1, 2027 &mdash; 00:00</div>
-        <h1>CR Belouizdad</h1>
-        <p class="sub">Chabab Riadhi de Belouizdad &bull; The countdown to kickoff is live.</p>
+      <!-- NAVBAR -->
+      <header>
+        <nav>
+         <a href="home.html" class="logo">
+            <img src="../images/crb-etoile.png" alt="CRB Logo" />
+               <div class="logo-text">
+               نادي شباب<span>رياضي بلوزداد</span>
+                </div>
+          </a>
 
-        <section class="countdown" id="timer" aria-label="Launch countdown">
-            <div class="unit">
-                <span class="num" id="days">00</span>
-                <span class="label">Days</span>
+          <ul>
+            <!-- links -->
+            <li><a href="home.html">accueil</a></li>
+
+            <li><a href="home.html#about">À propos</a></li>
+
+            <li><a href="home.html#sports">sports</a></li>
+
+            <li><a href="home.html#program">programme</a></li>
+
+            <li><a href="login.html">inscription</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+
+
+          </ul>
+        </nav>
+      </header>
+
+      <!-- HERO section-->
+
+      <section class="hero">
+        <div class="hero-text">
+          <p class="small-title">Bienvenue chez vous
+          </p>
+
+          <h1>
+            L'esprit des <br />
+            <span>champions</span>
+          </h1>
+
+          <p class="description">
+            Bienvenue au cœur de la passion, de l'histoire et de l'excellence multisport.
+            Du terrain de football aux tatamis d'arts martiaux tels que le judo et le karaté,
+            le CRB continue de former des champions dans toutes les disciplines.
+          </p>
+
+          <p class="Power">S'entraîner. Compétitionner. Exceller.
+          </p>
+
+          <div class="buttons">
+            <a href="#sports" class="main-btn">DÉCOUVRIR LES SPORTS →
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="../images/herooooo.png" alt="legends" />
+        </div>
+      </section>
+
+      <!--about section-->
+
+      <section class="about" id="about">
+        <div class="about-image">
+          <img src="../images/about.pic.png" alt="CRB Belouizdad" />
+        </div>
+
+        <div class="about-text">
+          <p class="about-title">À PROPOS DE CRB
+          </p>
+
+          <h2>
+            Plus qu'un club.
+            <span>un héritage.</span>
+          </h2>
+
+          <p>
+            Le Chabab Riadhi de Belouizdad, connu sous le nom de CRB, est l'un des clubs de football les plus historiques et les plus titrés d'Algérie. 
+            Fondé en 1962, le club s'est forgé une identité forte fondée sur la passion, l'ambition et l'excellence.
+          </p>
+
+          <p>
+            De génération en génération, le CRB continue de rassembler
+            supporters, athlètes et champions qui portent fièrement les couleurs
+            du club.
+          </p>
+
+          <a href="learnmore.html" class="about-btn">APPRENDRE ENCORE PLUS <span>→</span> </a>
+        </div>
+      </section>
+
+      <!-- SPORTS -->
+
+      <section class="sports" id="sports">
+        <p class="red-title">NOS SPORTS</p>
+
+        <h2>CHOISISSEZ VOTRE DISCIPLINE</h2>
+
+        <div class="sport-container">
+          <div class="sport-card">
+            <img src="../images/mahmoud.jpg" alt="Wrestling" />
+
+            <h3> lutte</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/boxe.jpg" alt="boxing" />
+
+            <h3>BOXING</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/bjjj.jpg" alt="BJJ" />
+
+            <h3>BJJ</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/judosenior.jpg" alt="Judo" />
+
+            <h3>JUDO</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/karate.jpg" alt="karate" />
+
+            <h3>KARATé</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/taekwando.jpg" alt="taekwando" />
+
+            <h3>TAEKWANDO</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/triki.jpg" alt="Athletisme" />
+
+            <h3>athlétisme</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/escrime.jpg" alt="escrime" />
+
+            <h3>escrime</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/swimm.jpg" alt="swimming" />
+
+            <h3>NATATION</h3>
+
+            <a>→</a>
+          </div>
+
+          <div class="sport-card">
+            <img src="../images/footballecole.png" alt="football" />
+
+            <h3>FOOTBALL</h3>
+
+            <a>→</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!--program section-->
+
+      <section class="program" id="program">
+        <div class="program-header">
+          <p class="program-title">programme de entraînement</p>
+
+          <h2>
+            ENTRAÎNEZ-VOUS.
+            <span>COMBATTEZ. GAGNEZ.
+          </span>
+          </h2>
+
+          <p class="program-intro">
+            Découvrez les programmes de entraînement officiels du CRB et trouvez la discipline,
+             l'horaire et la session de formation qui vous conviennent.
+          </p>
+        </div>
+
+        <div class="program-content">
+          <!-- PROGRAM INFO -->
+
+          <div class="program-info">
+            <div class="program-item">
+              <div>
+                <h4>Entraînement hebdomadaire</h4>
+
+                <p>
+                  Des séances régulières conçues pour améliorer votre technique, votre condition physique
+                  et vos performances.
+                </p>
+              </div>
             </div>
-            <div class="unit">
-                <span class="num" id="hours">00</span>
-                <span class="label">Hours</span>
+
+            <div class="program-item">
+              <div>
+                <h4>TOUTES DISCIPLINES</h4>
+
+                <p>
+                  Des programmes d'entraînement sont proposés pour tous les sports du CRB et pour les athlètes de différents niveaux.
+                </p>
+              </div>
             </div>
-            <div class="unit">
-                <span class="num" id="minutes">00</span>
-                <span class="label">Minutes</span>
+
+            <div class="program-item">
+              <div>
+                <h4>PRÊT POUR LA COMPÉTITION</h4>
+
+                <p>
+                   Préparez-vous grâce à un entraînement structuré axé sur
+                  la discipline et la performance.
+                </p>
+              </div>
             </div>
-            <div class="unit">
-                <span class="num" id="seconds">00</span>
-                <span class="label">Seconds</span>
-            </div>
-        </section>
-    </main>
+          </div>
 
-    <footer>
-        <span>Chabab Riadhi de Belouizdad</span>
-        <span>Est. 1962 &bull; Algiers</span>
-    </footer>
+          <!-- PROGRAM CARD -->
 
-    <script>
-        const launchDate = new Date("2027-01-01T00:00:00+01:00").getTime();
+          <div class="program-card">
+            <img src="../images/programback.png" alt="program" />
+            <p class="card-small-title">CRB ATHLÉTISME</p>
 
-        const timerInterval = setInterval(function () {
-            const now = new Date().getTime();
-            const distance = launchDate - now;
+            <h3>
+              TROUVEZ VOTRE <br />
+              <span>PROGRAMME.</span>
+            </h3>
 
-            if (distance <= 0) {
-                clearInterval(timerInterval);
-                window.location.href = "home.html";
-                return;
-            }
+            <p>
+              Consultez le planning hebdomadaire complet, les horaires d'entraînement, les entraîneurs et les lieux.
+            </p>
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            <a href="program.html" class="program-btn">
+              Voir le programme  <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-            document.getElementById("days").innerText = String(days).padStart(2, "0");
-            document.getElementById("hours").innerText = String(hours).padStart(2, "0");
-            document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
-            document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
-        }, 1000);
-    </script>
-</body>
+
+
+      <!--join crb-->
+      <section class="join-crb">
+      <div class="join-content">
+      <span class="section-tag">Rejoignez CRB</span>
+      <H2>Lève-toi. <span>Entraîne-toi.</span> Conquiers</H2>
+      <P> Découvre ton potentiel, développe ta force
+        et rejoins l'héritage CRB.
+      </P>
+      <div class="join-values">
+      <span>DISCIPLINE.</span>
+      <span>PASSION.</span>
+      <span>VICTOIRE.</span>
+      </div>
+      </div>
+        </main>
+
+
+
+    <!--footer-->
+   <footer>
+    <div class="footerContainer">
+    <div class="socialIcons">
+        
+        <a href="https://www.facebook.com/p/CSA-CRB-Club-Omni-Sport-61580819447930/?locale=fr_FR" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/crb_csa/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.snapchat.com/@crbelouizdadcsa" target="_blank"><i class="fa-brands fa-snapchat"></i></a>
+        <a href="https://www.threads.com/@crb_csa" target="_blank"><i class="fa-brands fa-threads"></i></a>
+         <a href="https://m.youtube.com/@CHABABRIADHIBELOUIZDAD-CSA-g9y" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@crb.26" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+
+        
+    </div>
+
+    <div class="footerNav">
+        
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#sports">Sports</a></li>
+            <li><a href="index.html#program">Programmes</a></li>
+            <li><a href="login.html">Inscription</a></li>
+            <li><a href="contact.html">Contact</a></li>
+
+        </ul>
+    </div>
+</div>
+    <div class="footerBottom">
+        <p>Copyright © 2026 ; Conçu par <span class="designer">CSA CRB</span></p>
+    </div>
+</footer> 
+
+
+
+
+  </body>
 </html>
